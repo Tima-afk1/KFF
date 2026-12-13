@@ -1,0 +1,14 @@
+{
+  "coord_scale": 0.001,
+  "velocity_scale": 1.0,
+  "c": 299792458.0,
+  "omega_min": 1e10,
+  "omega_max": 3e10,
+  "omega_step": 1e10,
+  "theta_min_deg": 30,
+  "theta_max_deg": 30,
+  "theta_step_deg": 1,
+  "phi_min_deg": 0,
+  "phi_max_deg": 90,
+  "phi_step_deg": 90
+}
