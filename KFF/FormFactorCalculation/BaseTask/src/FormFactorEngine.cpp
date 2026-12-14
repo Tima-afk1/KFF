@@ -25,6 +25,10 @@ double formFactor(const Beam& beam, double omega, double theta, double phi, doub
     for (int j = 0; j < (int)beam.particles.size(); j++)
     {
         const Particle& p = beam.particles[j];
+
+        if(p.vz == 0){
+            continue;
+        }
         double t = -p.z / p.vz;
         double xt = p.x + p.vx * t;
         double yt = p.y + p.vy * t;
@@ -48,14 +52,16 @@ std::vector<double> computeGrid(const Beam& beam, const Config& cfg)
     std::cout << "сетка: " << n_theta << " x " << n_phi << " x " << n_omega << " = " 
         << n_theta * n_phi * n_omega << " точек" << std::endl;
 
+    int sch_k = 0;
     std::vector<double> F(n_theta * n_phi * n_omega, 0.0);
     for (int i = 0; i < n_theta; ++i) {
         double theta = (cfg.theta_min_deg + i * cfg.theta_step_deg) * PI / 180.0;
         for (int j = 0; j < n_phi; ++j) {
             double phi = (cfg.phi_min_deg + j * cfg.phi_step_deg) * PI / 180.0;
             for (int k = 0; k < n_omega; ++k) {
+                sch_k = (i * n_phi + j) * n_omega;
                 double omega = cfg.omega_min + k * cfg.omega_step;
-                F[(i * n_phi + j) * n_omega + k] = formFactor(beam, omega, theta, phi, cfg.c);
+                F[sch_k + k] = formFactor(beam, omega, theta, phi, cfg.c);
             }
         }
     }
