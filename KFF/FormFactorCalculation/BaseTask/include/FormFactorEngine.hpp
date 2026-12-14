@@ -3,7 +3,7 @@
 #include "Beam.hpp"
 #include "ConfigParser.hpp"
 
-const double PI = 3.14159265358979323846;
+inline const double PI = 3.14159265358979323846;
 
 int countSteps(double min, double max, double step);
 
